@@ -1,5 +1,17 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 cd "$(dirname "$0")"
-py -u src/cli.py tests/test_program.yaml program.bin --test
-py -u -m unittest discover -s tests -v
+
+PROGRAM="${1:-tests/test_program.yaml}"
+OUTPUT="${2:-program.bin}"
+
+if [[ ! -f "$PROGRAM" ]]; then
+  printf 'Ошибка: файл программы не найден: %s\n' "$PROGRAM" >&2
+  exit 1
+fi
+
+py -u src/cli.py "$PROGRAM" "$OUTPUT" --test
+
+if [[ $# -eq 0 ]]; then
+  py -u -m unittest discover -s tests -v
+fi
