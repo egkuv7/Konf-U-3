@@ -3,11 +3,12 @@
 import argparse
 import csv
 import sys
+from pathlib import Path
 from typing import List, Tuple
 
 from interpreter import Interpreter
 
-
+RANGE_PARTS = 2
 def build_parser() -> argparse.ArgumentParser:
     """Создаёт парсер аргументов командной строки."""
     parser = argparse.ArgumentParser(
@@ -26,10 +27,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="диапазон адресов дампа в формате start-end",
     )
     return parser
-
-
-RANGE_PARTS = 2
-
 
 def parse_range(text: str) -> Tuple[int, int]:
     """Разбирает строку 'start-end' в пару целых чисел."""
@@ -61,6 +58,7 @@ def write_dump(
 
 def run(args: argparse.Namespace) -> int:
     """Запускает интерпретатор и сохраняет дамп памяти."""
+    _check_paths(args.program, args.dump)
     with open(args.program, "rb") as stream:
         program = stream.read()
     start, end = parse_range(args.range)
