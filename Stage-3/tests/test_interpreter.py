@@ -15,29 +15,34 @@ from memory import Memory
 
 DUMP_PATH = ROOT / "tests" / "test_dump.csv"
 
-# Бинарное представление tests/test_program.yaml:
-# 20 команд по 5 байт, собрано по спецификации варианта 15.
+"""Тесты интерпретатора УВМ.
+
+PROGRAM_BYTES — машинный код программы tests/test_program.yaml:
+пять пар load_const/write_memory записывают значения 100, 200, 300,
+400, 500 по адресам 0—4, затем пять пар read_memory/write_memory
+копируют их в адреса 10—14. Всего 20 команд по 5 байт.
+"""
 PROGRAM_BYTES = (
-    b"\x5d\x20\x03\x00\x00"  # load_const  B=0, C=100
-    b"\x38\x00\x00\x00\x00"  # write_mem   B=0, C=0
-    b"\x5d\x40\x06\x00\x00"  # load_const  B=0, C=200
-    b"\x38\x08\x00\x00\x00"  # write_mem   B=0, C=1
-    b"\x5d\x60\x09\x00\x00"  # load_const  B=0, C=300
-    b"\x38\x10\x00\x00\x00"  # write_mem   B=0, C=2
-    b"\x5d\x80\x0c\x00\x00"  # load_const  B=0, C=400
-    b"\x38\x18\x00\x00\x00"  # write_mem   B=0, C=3
-    b"\x5d\xa0\x0f\x00\x00"  # load_const  B=0, C=500
-    b"\x38\x20\x00\x00\x00"  # write_mem   B=0, C=4
-    b"\x9f\x00\x00\x00\x00"  # read_mem    B=1, C=0
-    b"\xb8\x50\x00\x00\x00"  # write_mem   B=1, C=10
-    b"\x9f\x08\x00\x00\x00"  # read_mem    B=1, C=1
-    b"\xb8\x58\x00\x00\x00"  # write_mem   B=1, C=11
-    b"\x9f\x10\x00\x00\x00"  # read_mem    B=1, C=2
-    b"\xb8\x60\x00\x00\x00"  # write_mem   B=1, C=12
-    b"\x9f\x18\x00\x00\x00"  # read_mem    B=1, C=3
-    b"\xb8\x68\x00\x00\x00"  # write_mem   B=1, C=13
-    b"\x9f\x20\x00\x00\x00"  # read_mem    B=1, C=4
-    b"\xb8\x70\x00\x00\x00"  # write_mem   B=1, C=14
+    b"\x5d\x20\x03\x00\x00"
+    b"\x38\x00\x00\x00\x00"
+    b"\x5d\x40\x06\x00\x00"
+    b"\x38\x08\x00\x00\x00"
+    b"\x5d\x60\x09\x00\x00"
+    b"\x38\x10\x00\x00\x00"
+    b"\x5d\x80\x0c\x00\x00"
+    b"\x38\x18\x00\x00\x00"
+    b"\x5d\xa0\x0f\x00\x00"
+    b"\x38\x20\x00\x00\x00"
+    b"\x9f\x00\x00\x00\x00"
+    b"\xb8\x50\x00\x00\x00"
+    b"\x9f\x08\x00\x00\x00"
+    b"\xb8\x58\x00\x00\x00"
+    b"\x9f\x10\x00\x00\x00"
+    b"\xb8\x60\x00\x00\x00"
+    b"\x9f\x18\x00\x00\x00"
+    b"\xb8\x68\x00\x00\x00"
+    b"\x9f\x20\x00\x00\x00"
+    b"\xb8\x70\x00\x00\x00"
 )
 
 EXPECTED = [100, 200, 300, 400, 500]
@@ -154,14 +159,15 @@ class CliTestCase(unittest.TestCase):
             self.assertEqual(values[i], value)
             self.assertEqual(values[i + 10], value)
 
-    def test_cli_invalid_range(self):
-        """CLI возвращает 1 при неверном диапазоне."""
+       def test_cli_invalid_range(self):
+        """Неверный диапазон приводит к отказу с ValueError."""
         args = Namespace(
             program=str(self.program_path),
             dump=str(DUMP_PATH),
             range="5-2",
         )
-        self.assertEqual(run(args), 1)
+        with self.assertRaises(ValueError):
+            run(args)
 
 
 if __name__ == "__main__":
