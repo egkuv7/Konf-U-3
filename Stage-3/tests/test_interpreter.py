@@ -1,4 +1,10 @@
-"""Тесты интерпретатора УВМ."""
+"""Тесты интерпретатора УВМ.
+
+PROGRAM_BYTES — машинный код программы tests/test_program.yaml:
+пять пар load_const/write_memory записывают значения 100, 200, 300,
+400, 500 по адресам 0—4, затем пять пар read_memory/write_memory
+копируют их в адреса 10—14. Всего 20 команд по 5 байт.
+"""
 
 import csv
 import sys
@@ -15,13 +21,6 @@ from memory import Memory
 
 DUMP_PATH = ROOT / "tests" / "test_dump.csv"
 
-"""Тесты интерпретатора УВМ.
-
-PROGRAM_BYTES — машинный код программы tests/test_program.yaml:
-пять пар load_const/write_memory записывают значения 100, 200, 300,
-400, 500 по адресам 0—4, затем пять пар read_memory/write_memory
-копируют их в адреса 10—14. Всего 20 команд по 5 байт.
-"""
 PROGRAM_BYTES = (
     b"\x5d\x20\x03\x00\x00"
     b"\x38\x00\x00\x00\x00"
