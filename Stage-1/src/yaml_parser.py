@@ -7,11 +7,12 @@
 
 from typing import Any, Dict, List, Tuple
 
+NOT_FOUND = -1
 
 def _strip_comment(line: str) -> str:
     """Удаляет комментарий из строки."""
     idx = line.find("#")
-    if idx == -1:
+    if idx == NOT_FOUND:
         return line.rstrip()
     return line[:idx].rstrip()
 
