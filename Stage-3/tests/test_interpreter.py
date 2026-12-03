@@ -46,6 +46,8 @@ PROGRAM_BYTES = (
 )
 
 EXPECTED = [100, 200, 300, 400, 500]
+EXIT_OK = 0
+EXIT_ERROR = 1
 
 
 def _write_test_program(path: Path) -> None:
@@ -148,18 +150,18 @@ class CliTestCase(unittest.TestCase):
             dump=str(DUMP_PATH),
             range="0-15",
         )
-        self.assertEqual(run(args), 0)
+        self.assertEqual(run(args), EXIT_OK)
         with open(DUMP_PATH, encoding="utf-8") as stream:
             rows = list(csv.reader(stream))
         self.assertEqual(rows[0], ["address", "value"])
         values = {
-            int(r[0]): int(r[1]) for r in rows[1:]
+            int(row[0]): int(row[1]) for row in rows[1:]
         }
         for i, value in enumerate(EXPECTED):
             self.assertEqual(values[i], value)
             self.assertEqual(values[i + 10], value)
 
-       def test_cli_invalid_range(self):
+    def test_cli_invalid_range(self):
         """Неверный диапазон приводит к отказу с ValueError."""
         args = Namespace(
             program=str(self.program_path),
