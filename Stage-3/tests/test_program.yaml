@@ -1,0 +1,73 @@
+# Тестовая программа: инициализация массива и копирование
+# Исходный массив [100, 200, 300, 400, 500] размещается
+# по адресам 0-4 памяти данных, затем копируется в адреса 10-14.
+
+- load_const:
+    B: 0
+    C: 100
+- write_memory:
+    B: 0
+    C: 0
+
+- load_const:
+    B: 0
+    C: 200
+- write_memory:
+    B: 0
+    C: 1
+
+- load_const:
+    B: 0
+    C: 300
+- write_memory:
+    B: 0
+    C: 2
+
+- load_const:
+    B: 0
+    C: 400
+- write_memory:
+    B: 0
+    C: 3
+
+- load_const:
+    B: 0
+    C: 500
+- write_memory:
+    B: 0
+    C: 4
+
+- read_memory:
+    B: 1
+    C: 0
+- write_memory:
+    B: 1
+    C: 10
+
+- read_memory:
+    B: 1
+    C: 1
+- write_memory:
+    B: 1
+    C: 11
+
+- read_memory:
+    B: 1
+    C: 2
+- write_memory:
+    B: 1
+    C: 12
+
+- read_memory:
+    B: 1
+    C: 3
+- write_memory:
+    B: 1
+    C: 13
+
+- read_memory:
+    B: 1
+    C: 4
+- write_memory:
+    B: 1
+    C: 14
