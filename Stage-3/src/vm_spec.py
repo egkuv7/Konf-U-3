@@ -18,13 +18,6 @@ C_WIDTH_REG = 4
 
 MIN_FIELD_VALUE = 0
 
-OPCODES = {
-    OP_LOAD_CONST: "load_const",
-    OP_READ_MEM: "read_memory",
-    OP_WRITE_MEM: "write_memory",
-    OP_ABS: "abs",
-}
-
 FIELDS = {
     OP_LOAD_CONST: {
         "B": (FIELD_B_SHIFT, FIELD_B_WIDTH),
