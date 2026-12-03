@@ -28,10 +28,13 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+RANGE_PARTS = 2
+
+
 def parse_range(text: str) -> Tuple[int, int]:
     """Разбирает строку 'start-end' в пару целых чисел."""
     parts = text.split("-")
-    if len(parts) != 2:
+    if len(parts) != RANGE_PARTS:
         raise ValueError(f"Неверный формат диапазона: {text}")
     try:
         start, end = int(parts[0]), int(parts[1])
@@ -71,6 +74,11 @@ def run(args: argparse.Namespace) -> int:
         f"Дамп памяти [{start}, {end}) сохранён: {args.dump}"
     )
     return 0
+
+def _check_paths(source, output):
+    """Запрещает совпадение путей программы и дампа."""
+    if Path(source).resolve() == Path(output).resolve():
+        raise ValueError("Файл дампа совпадает с программой")
 
 
 def main() -> int:
